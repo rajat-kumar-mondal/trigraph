@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   build:
-    runs-on: macos-26            # Apple silicon: the one system TriGraph is tried on
+    runs-on: macos-15            # Apple silicon: the one system TriGraph is tried on
     timeout-minutes: 30
     env:
       MACOSX_DEPLOYMENT_TARGET: "11.0"
