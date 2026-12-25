@@ -36,6 +36,9 @@ On Windows, use the installer from rustup.rs instead.
 pip install trigraph
 ```
 
+On many Macs and Linux machines the command is `pip3 install trigraph`. There, write `python3` in place of `python`
+in the examples below.
+
 On a Mac with Apple silicon and Python 3.14 a ready package installs in seconds. Everywhere else `pip` builds
 TriGraph on your computer by itself, which takes a minute or two and needs the Rust of step 1.
 
