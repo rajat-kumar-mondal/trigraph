@@ -170,7 +170,9 @@ Virtuoso on 5, Fluree on 4. On 12 of them it is faster by 1.25 times or more, an
   nothing else of SPARQL is measured, and most answers are small.
 - The stores were set up, each with its defaults, and the run was made by this project. Nobody from the other
   projects has looked at their setups, and newer versions of them may exist.
-- These 85 queries were not known while TriGraph was built, but the benchmark's 17 join shapes were.
+- These 85 queries were not known while TriGraph was built, but the benchmark's 17 join shapes were. Two earlier
+  runs, with other queries of this benchmark on the same data, were made while TriGraph was built, and what the
+  first one showed was used to make the engine faster.
 - IGUANA does not look at answers. Right and wrong come from a check by this project: Fluree gave no row on two
   queries where the nine others gave one. IGUANA's figures count those two as answered.
 - The machine was in use during the run. That falls on every store alike, and the order of the stores is
@@ -180,7 +182,10 @@ Virtuoso on 5, Fluree on 4. On 12 of them it is faster by 1.25 times or more, an
 - The benchmark ran on this version's engine. After the run, the licence lines, the texts, a few error messages
   and the `example` command with its data were added. Nothing that answers a query was changed.
 - Loading time, size on disk and memory are not shown: IGUANA does not measure them.
-- The scripts and the raw results of the run are not in this repository.
+
+The scripts of the run and IGUANA's result files are at
+[github.com/rajat-kumar-mondal/trigraph-benchmark](https://github.com/rajat-kumar-mondal/trigraph-benchmark). One script
+there works this table out again.
 
 ## Limitations
 
