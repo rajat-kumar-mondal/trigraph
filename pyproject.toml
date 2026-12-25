@@ -1,0 +1,34 @@
+[build-system]
+requires = ["maturin>=1.16,<2"]
+build-backend = "maturin"
+
+[project]
+name = "trigraph"
+version = "0.2.31"
+description = "TriGraph: an RDF quad store with a Rust core and a Python package"
+authors = [{name = "Rajat Kumar Mondal", email = "rajatmondal925@gmail.com"}]
+license = "AGPL-3.0-or-later"
+license-files = ["LICENSE", "NOTICE"]
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["autogrouper>=0.2.8"]
+keywords = ["RDF", "SPARQL", "triple store", "quad store", "knowledge graph"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Topic :: Database :: Database Engines/Servers",
+    "Programming Language :: Rust",
+    "Programming Language :: Python :: 3",
+    "Operating System :: MacOS",
+]
+
+[project.urls]
+Repository = "https://github.com/rajat-kumar-mondal/trigraph"
+Guide = "https://github.com/rajat-kumar-mondal/trigraph/blob/main/GUIDE.md"
+Issues = "https://github.com/rajat-kumar-mondal/trigraph/issues"
+"Release notes" = "https://github.com/rajat-kumar-mondal/trigraph/releases"
+
+[tool.maturin]
+python-source = "python"
+module-name = "trigraph._core"
+features = ["pyo3/extension-module"]

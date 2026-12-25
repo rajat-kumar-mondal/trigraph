@@ -1,0 +1,257 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1604" font-family="Helvetica, Arial, sans-serif" font-size="12">
+<!-- Copyright (c) 2026 Rajat Kumar Mondal. SPDX-License-Identifier: AGPL-3.0-or-later -->
+<rect width="1000" height="1604" fill="#ffffff"/>
+<text x="500.0" y="34" fill="#1b2430" font-size="21" font-weight="bold" text-anchor="middle">TriGraph: the design of the storage</text>
+<text x="500.0" y="54" fill="#3c4a5e" font-size="12" text-anchor="middle">Shown on 5 statements in 2 named graphs. Design: Rajat Kumar Mondal.</text>
+<rect x="30" y="72" width="940" height="26" fill="#22304a"/>
+<text x="42" y="90" fill="#ffffff" font-size="14" font-weight="bold">1. Input: five statements (subject, predicate, object, graph)</text>
+<text x="42" y="126" fill="#1b2430" font-size="9.3" font-family="Menlo, Consolas, monospace">&lt;http://example.org/city/Tokyo&gt; &lt;http://example.org/prop/capital_of&gt; &lt;http://example.org/country/Japan&gt; &lt;http://example.org/graph/g1&gt; .</text>
+<text x="42" y="142" fill="#1b2430" font-size="9.3" font-family="Menlo, Consolas, monospace">&lt;http://example.org/city/Tokyo&gt; &lt;http://example.org/prop/population&gt; "13960000"^^&lt;http://www.w3.org/2001/XMLSchema#integer&gt; &lt;http://example.org/graph/g1&gt; .</text>
+<text x="42" y="158" fill="#1b2430" font-size="9.3" font-family="Menlo, Consolas, monospace">&lt;http://example.org/city/Osaka&gt; &lt;http://example.org/prop/population&gt; "2750000"^^&lt;http://www.w3.org/2001/XMLSchema#integer&gt; &lt;http://example.org/graph/g1&gt; .</text>
+<text x="42" y="174" fill="#1b2430" font-size="9.3" font-family="Menlo, Consolas, monospace">&lt;http://example.org/country/Japan&gt; &lt;http://example.org/prop/capital&gt; &lt;http://example.org/city/Tokyo&gt; &lt;http://example.org/graph/g2&gt; .</text>
+<text x="42" y="190" fill="#1b2430" font-size="9.3" font-family="Menlo, Consolas, monospace">&lt;http://example.org/city/Kyoto&gt; &lt;http://example.org/prop/population&gt; "1460000"^^&lt;http://www.w3.org/2001/XMLSchema#integer&gt; &lt;http://example.org/graph/g2&gt; .</text>
+<rect x="30" y="222" width="940" height="26" fill="#22304a"/>
+<text x="42" y="240" fill="#ffffff" font-size="14" font-weight="bold">2. Made first: the datatype registry and the prefix registry</text>
+<text x="42" y="266" fill="#3c4a5e" font-size="11.5">A term is stored as what its datatype and its prefix do not already say: Tokyo is datatype 1, prefix 1 and the text Tokyo.</text>
+<text x="42" y="291" fill="#1b2430" font-size="12.5" font-weight="bold">Datatype registry</text>
+<rect x="42" y="298" width="250" height="21" fill="#e9eef5" stroke="#8a97a8"/>
+<text x="49" y="313" fill="#1b2430" font-size="11.5" font-weight="bold">No.</text>
+<text x="99" y="313" fill="#1b2430" font-size="11.5" font-weight="bold">Datatype</text>
+<rect x="42" y="319" width="250" height="21" fill="#ffffff" stroke="#8a97a8"/>
+<text x="49" y="334" fill="#1b2430" font-size="11.5">1</text>
+<text x="99" y="334" fill="#1b2430" font-size="11.5">IRI</text>
+<rect x="42" y="340" width="250" height="21" fill="#ffffff" stroke="#8a97a8"/>
+<text x="49" y="355" fill="#1b2430" font-size="11.5">2</text>
+<text x="99" y="355" fill="#1b2430" font-size="11.5">xsd:integer</text>
+<rect x="42" y="361" width="250" height="21" fill="#ffffff" stroke="#8a97a8"/>
+<text x="49" y="376" fill="#1b2430" font-size="11.5">3</text>
+<text x="99" y="376" fill="#1b2430" font-size="11.5">xsd:float</text>
+<rect x="42" y="382" width="250" height="21" fill="#ffffff" stroke="#8a97a8"/>
+<text x="49" y="397" fill="#1b2430" font-size="11.5">4</text>
+<text x="99" y="397" fill="#1b2430" font-size="11.5">xsd:string</text>
+<rect x="42" y="403" width="250" height="21" fill="#ffffff" stroke="#8a97a8"/>
+<text x="49" y="418" fill="#1b2430" font-size="11.5">5</text>
+<text x="99" y="418" fill="#1b2430" font-size="11.5">xsd:date</text>
+<rect x="42" y="424" width="250" height="21" fill="#ffffff" stroke="#8a97a8"/>
+<text x="49" y="439" fill="#1b2430" font-size="11.5">6</text>
+<text x="99" y="439" fill="#1b2430" font-size="11.5">blank node</text>
+<line x1="92" y1="298" x2="92" y2="445" stroke="#8a97a8"/>
+<text x="340" y="291" fill="#1b2430" font-size="12.5" font-weight="bold">Prefix registry</text>
+<rect x="340" y="298" width="300" height="21" fill="#e9eef5" stroke="#8a97a8"/>
+<text x="347" y="313" fill="#1b2430" font-size="11.5" font-weight="bold">No.</text>
+<text x="397" y="313" fill="#1b2430" font-size="11.5" font-weight="bold">Prefix</text>
+<rect x="340" y="319" width="300" height="21" fill="#ffffff" stroke="#8a97a8"/>
+<text x="347" y="334" fill="#1b2430" font-size="11.5">1</text>
+<text x="397" y="334" fill="#1b2430" font-size="11.5">http://example.org/city/</text>
+<rect x="340" y="340" width="300" height="21" fill="#ffffff" stroke="#8a97a8"/>
+<text x="347" y="355" fill="#1b2430" font-size="11.5">2</text>
+<text x="397" y="355" fill="#1b2430" font-size="11.5">http://example.org/prop/</text>
+<rect x="340" y="361" width="300" height="21" fill="#ffffff" stroke="#8a97a8"/>
+<text x="347" y="376" fill="#1b2430" font-size="11.5">3</text>
+<text x="397" y="376" fill="#1b2430" font-size="11.5">http://example.org/country/</text>
+<rect x="340" y="382" width="300" height="21" fill="#ffffff" stroke="#8a97a8"/>
+<text x="347" y="397" fill="#1b2430" font-size="11.5">4</text>
+<text x="397" y="397" fill="#1b2430" font-size="11.5">http://example.org/graph/</text>
+<line x1="390" y1="298" x2="390" y2="403" stroke="#8a97a8"/>
+<text x="670" y="312" fill="#3c4a5e" font-size="11.5">Other datatypes and each language</text>
+<text x="670" y="329" fill="#3c4a5e" font-size="11.5">tag get the next numbers as they</text>
+<text x="670" y="346" fill="#3c4a5e" font-size="11.5">are met.</text>
+<text x="670" y="363" fill="#3c4a5e" font-size="11.5"></text>
+<text x="670" y="380" fill="#3c4a5e" font-size="11.5">The prefixes are found on a sample</text>
+<text x="670" y="397" fill="#3c4a5e" font-size="11.5">of the data. 0 means no prefix</text>
+<text x="670" y="414" fill="#3c4a5e" font-size="11.5">(literals, blank nodes).</text>
+<rect x="30" y="471" width="940" height="26" fill="#22304a"/>
+<text x="42" y="489" fill="#ffffff" font-size="14" font-weight="bold">3. Four registries, one for each role, each kept in sorted order</text>
+<text x="42" y="515" fill="#3c4a5e" font-size="11.5">ID = datatype.rank. IRIs are sorted by their full text, numbers by value. List = [graph(statements)]: where the term is used, and how often.</text>
+<text x="42" y="540" fill="#1b2430" font-size="12.5" font-weight="bold">Graph registry</text>
+<rect x="42" y="547" width="440" height="21" fill="#e9eef5" stroke="#8a97a8"/>
+<text x="49" y="562" fill="#1b2430" font-size="11.5" font-weight="bold">ID</text>
+<text x="109" y="562" fill="#1b2430" font-size="11.5" font-weight="bold">Data</text>
+<text x="239" y="562" fill="#1b2430" font-size="11.5" font-weight="bold">Prefix</text>
+<text x="299" y="562" fill="#1b2430" font-size="11.5" font-weight="bold">List</text>
+<rect x="42" y="568" width="440" height="21" fill="#ffffff" stroke="#8a97a8"/>
+<text x="49" y="583" fill="#1b2430" font-size="11.5">1.1</text>
+<text x="109" y="583" fill="#1b2430" font-size="11.5">g1</text>
+<text x="239" y="583" fill="#1b2430" font-size="11.5">4</text>
+<text x="299" y="583" fill="#1b2430" font-size="11.5">[1(3)]</text>
+<rect x="42" y="589" width="440" height="21" fill="#ffffff" stroke="#8a97a8"/>
+<text x="49" y="604" fill="#1b2430" font-size="11.5">1.2</text>
+<text x="109" y="604" fill="#1b2430" font-size="11.5">g2</text>
+<text x="239" y="604" fill="#1b2430" font-size="11.5">4</text>
+<text x="299" y="604" fill="#1b2430" font-size="11.5">[2(2)]</text>
+<line x1="102" y1="547" x2="102" y2="610" stroke="#8a97a8"/>
+<line x1="232" y1="547" x2="232" y2="610" stroke="#8a97a8"/>
+<line x1="292" y1="547" x2="292" y2="610" stroke="#8a97a8"/>
+<text x="518" y="540" fill="#1b2430" font-size="12.5" font-weight="bold">Predicate registry</text>
+<rect x="518" y="547" width="440" height="21" fill="#e9eef5" stroke="#8a97a8"/>
+<text x="525" y="562" fill="#1b2430" font-size="11.5" font-weight="bold">ID</text>
+<text x="585" y="562" fill="#1b2430" font-size="11.5" font-weight="bold">Data</text>
+<text x="715" y="562" fill="#1b2430" font-size="11.5" font-weight="bold">Prefix</text>
+<text x="775" y="562" fill="#1b2430" font-size="11.5" font-weight="bold">List</text>
+<rect x="518" y="568" width="440" height="21" fill="#ffffff" stroke="#8a97a8"/>
+<text x="525" y="583" fill="#1b2430" font-size="11.5">1.1</text>
+<text x="585" y="583" fill="#1b2430" font-size="11.5">capital</text>
+<text x="715" y="583" fill="#1b2430" font-size="11.5">2</text>
+<text x="775" y="583" fill="#1b2430" font-size="11.5">[2(1)]</text>
+<rect x="518" y="589" width="440" height="21" fill="#ffffff" stroke="#8a97a8"/>
+<text x="525" y="604" fill="#1b2430" font-size="11.5">1.2</text>
+<text x="585" y="604" fill="#1b2430" font-size="11.5">capital_of</text>
+<text x="715" y="604" fill="#1b2430" font-size="11.5">2</text>
+<text x="775" y="604" fill="#1b2430" font-size="11.5">[1(1)]</text>
+<rect x="518" y="610" width="440" height="21" fill="#ffffff" stroke="#8a97a8"/>
+<text x="525" y="625" fill="#1b2430" font-size="11.5">1.3</text>
+<text x="585" y="625" fill="#1b2430" font-size="11.5">population</text>
+<text x="715" y="625" fill="#1b2430" font-size="11.5">2</text>
+<text x="775" y="625" fill="#1b2430" font-size="11.5">[1(2), 2(1)]</text>
+<line x1="578" y1="547" x2="578" y2="631" stroke="#8a97a8"/>
+<line x1="708" y1="547" x2="708" y2="631" stroke="#8a97a8"/>
+<line x1="768" y1="547" x2="768" y2="631" stroke="#8a97a8"/>
+<text x="42" y="660" fill="#1b2430" font-size="12.5" font-weight="bold">Subject registry</text>
+<rect x="42" y="667" width="440" height="21" fill="#e9eef5" stroke="#8a97a8"/>
+<text x="49" y="682" fill="#1b2430" font-size="11.5" font-weight="bold">ID</text>
+<text x="109" y="682" fill="#1b2430" font-size="11.5" font-weight="bold">Data</text>
+<text x="239" y="682" fill="#1b2430" font-size="11.5" font-weight="bold">Prefix</text>
+<text x="299" y="682" fill="#1b2430" font-size="11.5" font-weight="bold">List</text>
+<rect x="42" y="688" width="440" height="21" fill="#ffffff" stroke="#8a97a8"/>
+<text x="49" y="703" fill="#1b2430" font-size="11.5">1.1</text>
+<text x="109" y="703" fill="#1b2430" font-size="11.5">Kyoto</text>
+<text x="239" y="703" fill="#1b2430" font-size="11.5">1</text>
+<text x="299" y="703" fill="#1b2430" font-size="11.5">[2(1)]</text>
+<rect x="42" y="709" width="440" height="21" fill="#ffffff" stroke="#8a97a8"/>
+<text x="49" y="724" fill="#1b2430" font-size="11.5">1.2</text>
+<text x="109" y="724" fill="#1b2430" font-size="11.5">Osaka</text>
+<text x="239" y="724" fill="#1b2430" font-size="11.5">1</text>
+<text x="299" y="724" fill="#1b2430" font-size="11.5">[1(1)]</text>
+<rect x="42" y="730" width="440" height="21" fill="#ffffff" stroke="#8a97a8"/>
+<text x="49" y="745" fill="#1b2430" font-size="11.5">1.3</text>
+<text x="109" y="745" fill="#1b2430" font-size="11.5">Tokyo</text>
+<text x="239" y="745" fill="#1b2430" font-size="11.5">1</text>
+<text x="299" y="745" fill="#1b2430" font-size="11.5">[1(2)]</text>
+<rect x="42" y="751" width="440" height="21" fill="#ffffff" stroke="#8a97a8"/>
+<text x="49" y="766" fill="#1b2430" font-size="11.5">1.4</text>
+<text x="109" y="766" fill="#1b2430" font-size="11.5">Japan</text>
+<text x="239" y="766" fill="#1b2430" font-size="11.5">3</text>
+<text x="299" y="766" fill="#1b2430" font-size="11.5">[2(1)]</text>
+<line x1="102" y1="667" x2="102" y2="772" stroke="#8a97a8"/>
+<line x1="232" y1="667" x2="232" y2="772" stroke="#8a97a8"/>
+<line x1="292" y1="667" x2="292" y2="772" stroke="#8a97a8"/>
+<text x="518" y="660" fill="#1b2430" font-size="12.5" font-weight="bold">Object registry (one part for each datatype)</text>
+<rect x="518" y="667" width="440" height="21" fill="#e9eef5" stroke="#8a97a8"/>
+<text x="525" y="682" fill="#1b2430" font-size="11.5" font-weight="bold">ID</text>
+<text x="585" y="682" fill="#1b2430" font-size="11.5" font-weight="bold">Data</text>
+<text x="715" y="682" fill="#1b2430" font-size="11.5" font-weight="bold">Prefix</text>
+<text x="775" y="682" fill="#1b2430" font-size="11.5" font-weight="bold">List</text>
+<rect x="518" y="688" width="440" height="21" fill="#ffffff" stroke="#8a97a8"/>
+<text x="525" y="703" fill="#1b2430" font-size="11.5">1.1</text>
+<text x="585" y="703" fill="#1b2430" font-size="11.5">Tokyo</text>
+<text x="715" y="703" fill="#1b2430" font-size="11.5">1</text>
+<text x="775" y="703" fill="#1b2430" font-size="11.5">[2(1)]</text>
+<rect x="518" y="709" width="440" height="21" fill="#ffffff" stroke="#8a97a8"/>
+<text x="525" y="724" fill="#1b2430" font-size="11.5">1.2</text>
+<text x="585" y="724" fill="#1b2430" font-size="11.5">Japan</text>
+<text x="715" y="724" fill="#1b2430" font-size="11.5">3</text>
+<text x="775" y="724" fill="#1b2430" font-size="11.5">[1(1)]</text>
+<rect x="518" y="730" width="440" height="21" fill="#ffffff" stroke="#8a97a8"/>
+<text x="525" y="745" fill="#1b2430" font-size="11.5">2.1</text>
+<text x="585" y="745" fill="#1b2430" font-size="11.5">1460000</text>
+<text x="715" y="745" fill="#1b2430" font-size="11.5">0</text>
+<text x="775" y="745" fill="#1b2430" font-size="11.5">[2(1)]</text>
+<rect x="518" y="751" width="440" height="21" fill="#ffffff" stroke="#8a97a8"/>
+<text x="525" y="766" fill="#1b2430" font-size="11.5">2.2</text>
+<text x="585" y="766" fill="#1b2430" font-size="11.5">2750000</text>
+<text x="715" y="766" fill="#1b2430" font-size="11.5">0</text>
+<text x="775" y="766" fill="#1b2430" font-size="11.5">[1(1)]</text>
+<rect x="518" y="772" width="440" height="21" fill="#ffffff" stroke="#8a97a8"/>
+<text x="525" y="787" fill="#1b2430" font-size="11.5">2.3</text>
+<text x="585" y="787" fill="#1b2430" font-size="11.5">13960000</text>
+<text x="715" y="787" fill="#1b2430" font-size="11.5">0</text>
+<text x="775" y="787" fill="#1b2430" font-size="11.5">[1(1)]</text>
+<line x1="578" y1="667" x2="578" y2="793" stroke="#8a97a8"/>
+<line x1="708" y1="667" x2="708" y2="793" stroke="#8a97a8"/>
+<line x1="768" y1="667" x2="768" y2="793" stroke="#8a97a8"/>
+<text x="42" y="813" fill="#3c4a5e" font-size="11.5">Every different term is there once in each role it has. So the number of different subjects is the length of the subject registry: 4.</text>
+<rect x="30" y="839" width="940" height="26" fill="#22304a"/>
+<text x="42" y="857" fill="#ffffff" font-size="14" font-weight="bold">4. The tables: statements as IDs only, all graphs together, each triple once</text>
+<text x="42" y="883" fill="#3c4a5e" font-size="11.5">Each table is reached through a registry entry. Names stand here in place of the IDs, for reading.</text>
+<rect x="42" y="895" width="290" height="108" fill="#f6f8fb" stroke="#8a97a8"/>
+<text x="52" y="913" fill="#1b2430" font-size="12.5" font-weight="bold">Table 1</text>
+<text x="52" y="929" fill="#3c4a5e" font-size="10.5">predicate: its subjects, in rising order</text>
+<text x="52" y="949" fill="#1b2430" font-size="11.5">capital: Japan</text>
+<text x="52" y="967" fill="#1b2430" font-size="11.5">capital_of: Tokyo</text>
+<text x="52" y="985" fill="#1b2430" font-size="11.5">population: Kyoto, Osaka, Tokyo</text>
+<rect x="350" y="895" width="290" height="126" fill="#f6f8fb" stroke="#8a97a8"/>
+<text x="360" y="913" fill="#1b2430" font-size="12.5" font-weight="bold">Table 2</text>
+<text x="360" y="929" fill="#3c4a5e" font-size="10.5">subject: its predicates, and the objects of each</text>
+<text x="360" y="949" fill="#1b2430" font-size="11.5">Kyoto: population 1460000</text>
+<text x="360" y="967" fill="#1b2430" font-size="11.5">Osaka: population 2750000</text>
+<text x="360" y="985" fill="#1b2430" font-size="11.5">Tokyo: capital_of Japan; population 13960000</text>
+<text x="360" y="1003" fill="#1b2430" font-size="11.5">Japan: capital Tokyo</text>
+<rect x="658" y="895" width="300" height="126" fill="#f6f8fb" stroke="#8a97a8"/>
+<text x="668" y="913" fill="#1b2430" font-size="12.5" font-weight="bold">Table 3</text>
+<text x="668" y="929" fill="#3c4a5e" font-size="10.5">predicate: its objects in value order, with subjects</text>
+<text x="668" y="949" fill="#1b2430" font-size="11.5">capital: Tokyo (Japan)</text>
+<text x="668" y="967" fill="#1b2430" font-size="11.5">capital_of: Japan (Tokyo)</text>
+<text x="668" y="985" fill="#1b2430" font-size="11.5">population: 1460000 (Kyoto); 2750000 (Osaka);</text>
+<text x="668" y="1003" fill="#1b2430" font-size="11.5">    13960000 (Tokyo)</text>
+<rect x="42" y="1035" width="444" height="108" fill="#f6f8fb" stroke="#8a97a8"/>
+<text x="52" y="1053" fill="#1b2430" font-size="12.5" font-weight="bold">Table 4</text>
+<text x="52" y="1069" fill="#3c4a5e" font-size="10.5">object: its predicates, each with its place in table 3</text>
+<text x="52" y="1089" fill="#1b2430" font-size="11.5">Tokyo: capital</text>
+<text x="52" y="1107" fill="#1b2430" font-size="11.5">Japan: capital_of</text>
+<text x="52" y="1125" fill="#1b2430" font-size="11.5">1460000: population;  2750000: population;  13960000: population</text>
+<rect x="504" y="1035" width="454" height="108" fill="#f6f8fb" stroke="#8a97a8"/>
+<text x="514" y="1053" fill="#1b2430" font-size="12.5" font-weight="bold">Graph table</text>
+<text x="514" y="1069" fill="#3c4a5e" font-size="10.5">graph: its subjects and predicates, and the objects of each</text>
+<text x="514" y="1089" fill="#1b2430" font-size="11.5">g1: Osaka population 2750000; Tokyo capital_of Japan;</text>
+<text x="514" y="1107" fill="#1b2430" font-size="11.5">    Tokyo population 13960000</text>
+<text x="514" y="1125" fill="#1b2430" font-size="11.5">g2: Kyoto population 1460000; Japan capital Tokyo</text>
+<text x="42" y="1163" fill="#3c4a5e" font-size="11.5">A query without GRAPH or FROM does not read the graph table.</text>
+<rect x="30" y="1189" width="940" height="26" fill="#22304a"/>
+<text x="42" y="1207" fill="#ffffff" font-size="14" font-weight="bold">5. A term in more than one role: the cross table</text>
+<text x="42" y="1233" fill="#3c4a5e" font-size="11.5">Each registry has its own ranks, so Japan has one ID as a subject and another as an object. The cross table links them.</text>
+<rect x="42" y="1245" width="390" height="21" fill="#e9eef5" stroke="#8a97a8"/>
+<text x="49" y="1260" fill="#1b2430" font-size="11.5" font-weight="bold">Term</text>
+<text x="179" y="1260" fill="#1b2430" font-size="11.5" font-weight="bold">As a subject</text>
+<text x="309" y="1260" fill="#1b2430" font-size="11.5" font-weight="bold">As an object</text>
+<rect x="42" y="1266" width="390" height="21" fill="#ffffff" stroke="#8a97a8"/>
+<text x="49" y="1281" fill="#1b2430" font-size="11.5">Tokyo</text>
+<text x="179" y="1281" fill="#1b2430" font-size="11.5">1.3</text>
+<text x="309" y="1281" fill="#1b2430" font-size="11.5">1.1</text>
+<rect x="42" y="1287" width="390" height="21" fill="#ffffff" stroke="#8a97a8"/>
+<text x="49" y="1302" fill="#1b2430" font-size="11.5">Japan</text>
+<text x="179" y="1302" fill="#1b2430" font-size="11.5">1.4</text>
+<text x="309" y="1302" fill="#1b2430" font-size="11.5">1.2</text>
+<line x1="172" y1="1245" x2="172" y2="1308" stroke="#8a97a8"/>
+<line x1="302" y1="1245" x2="302" y2="1308" stroke="#8a97a8"/>
+<text x="460" y="1267" fill="#3c4a5e" font-size="11.5">A join that carries a value from the object side to the subject side goes through it.</text>
+<text x="460" y="1285" fill="#3c4a5e" font-size="11.5">An object that is not in it can never be a subject, so it is passed over at once.</text>
+<rect x="30" y="1334" width="940" height="26" fill="#22304a"/>
+<text x="42" y="1352" fill="#ffffff" font-size="14" font-weight="bold">6. What answers what</text>
+<rect x="42" y="1372" width="916" height="21" fill="#e9eef5" stroke="#8a97a8"/>
+<text x="49" y="1387" fill="#1b2430" font-size="11.5" font-weight="bold">Question or pattern</text>
+<text x="379" y="1387" fill="#1b2430" font-size="11.5" font-weight="bold">Answered from</text>
+<rect x="42" y="1393" width="916" height="21" fill="#ffffff" stroke="#8a97a8"/>
+<text x="49" y="1408" fill="#1b2430" font-size="11.5">Different subjects in the database</text>
+<text x="379" y="1408" fill="#1b2430" font-size="11.5">the length of the subject registry: 4</text>
+<rect x="42" y="1414" width="916" height="21" fill="#ffffff" stroke="#8a97a8"/>
+<text x="49" y="1429" fill="#1b2430" font-size="11.5">Statements of population</text>
+<text x="379" y="1429" fill="#1b2430" font-size="11.5">the sum of its List: 3</text>
+<rect x="42" y="1435" width="916" height="21" fill="#ffffff" stroke="#8a97a8"/>
+<text x="49" y="1450" fill="#1b2430" font-size="11.5">Tokyo ?p ?o</text>
+<text x="379" y="1450" fill="#1b2430" font-size="11.5">table 2, from the entry of Tokyo</text>
+<rect x="42" y="1456" width="916" height="21" fill="#ffffff" stroke="#8a97a8"/>
+<text x="49" y="1471" fill="#1b2430" font-size="11.5">?s population ?o</text>
+<text x="379" y="1471" fill="#1b2430" font-size="11.5">table 3, or table 1 and then table 2</text>
+<rect x="42" y="1477" width="916" height="21" fill="#ffffff" stroke="#8a97a8"/>
+<text x="49" y="1492" fill="#1b2430" font-size="11.5">?s ?p Japan</text>
+<text x="379" y="1492" fill="#1b2430" font-size="11.5">table 4 for the predicates, then table 3 for the subjects</text>
+<rect x="42" y="1498" width="916" height="21" fill="#ffffff" stroke="#8a97a8"/>
+<text x="49" y="1513" fill="#1b2430" font-size="11.5">FILTER(?v &gt; 2000000),  ORDER BY ?v LIMIT k</text>
+<text x="379" y="1513" fill="#1b2430" font-size="11.5">table 3: the objects are in value order, so one search and one stretch</text>
+<rect x="42" y="1519" width="916" height="21" fill="#ffffff" stroke="#8a97a8"/>
+<text x="49" y="1534" fill="#1b2430" font-size="11.5">?city capital_of ?c . ?c capital ?x</text>
+<text x="379" y="1534" fill="#1b2430" font-size="11.5">the objects of capital_of and the subjects of capital, read forward together</text>
+<line x1="372" y1="1372" x2="372" y2="1540" stroke="#8a97a8"/>
+<line x1="30" y1="1566" x2="970" y2="1566" stroke="#8a97a8"/>
+<text x="500" y="1586" fill="#3c4a5e" font-size="11.5" text-anchor="middle">Copyright (c) 2026 Rajat Kumar Mondal. Part of TriGraph, free software under the GNU Affero General Public License, version 3 or later.</text>
+</svg>

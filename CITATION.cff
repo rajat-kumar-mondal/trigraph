@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use TriGraph, please cite it as below."
+title: "TriGraph: an RDF quad store with a Rust core and a Python package"
+type: software
+authors:
+  - family-names: "Mondal"
+    given-names: "Rajat Kumar"
+    email: "rajatmondal925@gmail.com"
+version: "0.2.31"
+date-released: "2026-12-25"
+repository-code: "https://github.com/rajat-kumar-mondal/trigraph"
+license: "AGPL-3.0-or-later"
+keywords:
+  - RDF
+  - SPARQL
+  - triple store
+  - knowledge graph

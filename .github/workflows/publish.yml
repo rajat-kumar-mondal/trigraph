@@ -1,0 +1,97 @@
+name: Publish to PyPI
+
+# Runs when a GitHub release is published: builds the package, checks it, and sends it to PyPI. PyPI Trusted
+# Publishing signs the files, so no token is stored anywhere and PyPI shows the provenance of each file.
+# Started by hand (Actions, "Run workflow"), it builds and checks the package and sends nothing.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-26            # Apple silicon: the one system TriGraph is tried on
+    timeout-minutes: 30
+    env:
+      MACOSX_DEPLOYMENT_TARGET: "11.0"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1          # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0      # v7.1.0
+        with:
+          python-version: "3.14"
+
+      - name: Check that the version is the same everywhere
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          python - <<'EOF'
+          import os, re, sys
+          def version(path, pattern):
+              return re.search(pattern, open(path, encoding="utf-8").read(), re.M).group(1)
+          found = {
+              "pyproject.toml": version("pyproject.toml", r'^version = "([^"]+)"'),
+              "Cargo.toml": version("Cargo.toml", r'^version = "([^"]+)"'),
+              "__init__.py": version("python/trigraph/__init__.py", r'^__version__ = "([^"]+)"'),
+              "CITATION.cff": version("CITATION.cff", r'^version: "?([^"\n]+)"?'),
+          }
+          if os.environ.get("TAG"):
+              found["the release tag"] = os.environ["TAG"].removeprefix("v")
+          if len(set(found.values())) != 1:
+              sys.exit("The versions differ: " + ", ".join(k + " " + v for k, v in found.items()))
+          print("Version", found["pyproject.toml"])
+          EOF
+
+      - name: Run the unit tests of the engine
+        run: cargo test --release --locked
+
+      - name: Build the source package and the wheel
+        run: |
+          python -m pip install "maturin==1.16.0"
+          maturin build --release --strip --locked --sdist -i python -o dist
+          ls -l dist
+          test "$(ls dist/*.tar.gz | wc -l)" -eq 1
+          test "$(ls dist/*-cp314-cp314-macosx_11_0_arm64.whl | wc -l)" -eq 1
+          test "$(ls dist | wc -l)" -eq 2
+
+      - name: Install the wheel and check it, away from the source
+        run: |
+          here="$PWD"
+          python -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/python" -m pip install dist/*.whl
+          mkdir "$RUNNER_TEMP/run"
+          cd "$RUNNER_TEMP/run"
+          "$RUNNER_TEMP/venv/bin/python" "$here/tests/text_index_check.py"
+          "$RUNNER_TEMP/venv/bin/python" "$here/tests/gzip_check.py"
+          "$RUNNER_TEMP/venv/bin/python" -m trigraph example build go-glyco go-db
+          "$RUNNER_TEMP/venv/bin/python" -m trigraph query go-db "SELECT (COUNT(*) AS ?n) WHERE { ?s ?p ?o }" | tee count.json
+          grep -q '"13805"' count.json
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9   # v7.0.2
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/trigraph/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist
+          path: dist/
+
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3

@@ -1,0 +1,5 @@
+<http://example.org/city/Tokyo> <http://example.org/prop/capital_of> <http://example.org/country/Japan> <http://example.org/graph/g1> .
+<http://example.org/city/Tokyo> <http://example.org/prop/population> "13960000"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/graph/g1> .
+<http://example.org/city/Osaka> <http://example.org/prop/population> "2750000"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/graph/g1> .
+<http://example.org/country/Japan> <http://example.org/prop/capital> <http://example.org/city/Tokyo> <http://example.org/graph/g2> .
+<http://example.org/city/Kyoto> <http://example.org/prop/population> "1460000"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/graph/g2> .

@@ -1,0 +1,9 @@
+# Made on each machine.
+.venv/
+venv/
+target/
+__pycache__/
+*.pyc
+*.so
+*.part
+.DS_Store
