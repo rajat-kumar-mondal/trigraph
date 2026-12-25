@@ -8,6 +8,7 @@ authors:
     email: "rajatmondal925@gmail.com"
 version: "0.2.31"
 date-released: "2026-12-25"
+doi: "10.5281/zenodo.25634832"
 repository-code: "https://github.com/rajat-kumar-mondal/trigraph"
 license: "AGPL-3.0-or-later"
 keywords:

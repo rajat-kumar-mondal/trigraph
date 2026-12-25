@@ -240,8 +240,8 @@ No AI runs inside TriGraph: the engine uses no language model and sends no data 
 
 If you use TriGraph in your work, please cite it:
 
-> Mondal, Rajat Kumar (2026). TriGraph: an RDF quad store with a Rust core and a Python package. Version 0.2.31.
-> https://github.com/rajat-kumar-mondal/trigraph
+> Mondal, Rajat Kumar (2026). TriGraph: an RDF quad store with a Rust core and a Python package. Version 0.2.31. Zenodo.
+> https://doi.org/10.5281/zenodo.25634832
 
 ```bibtex
 @software{mondal_trigraph_2026,
@@ -249,6 +249,7 @@ If you use TriGraph in your work, please cite it:
   title   = {TriGraph: an RDF quad store with a Rust core and a Python package},
   year    = {2026},
   version = {0.2.31},
+  doi     = {10.5281/zenodo.25634832},
   url     = {https://github.com/rajat-kumar-mondal/trigraph}
 }
 ```
